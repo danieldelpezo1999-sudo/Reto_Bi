@@ -2,7 +2,7 @@
 
 Aplicación web de inteligencia de negocios. Ayuda a decidir qué librerías de Pallets conviene usar en un proyecto Flask nuevo y en qué orden revisarlas.
 
-Autor: Daniel Del Pezo · Inteligencia de Negocios · Reto BI: del ETL al dashboard decisional.
+Autor: Anegl Daniel Del Pezo Pozo · Inteligencia de Negocios · Reto BI: del ETL al dashboard decisional.
 
 ![Vista general del dashboard](screenshots/01_vista_general.png)
 
@@ -15,15 +15,15 @@ Pallets es el grupo que mantiene Flask y otras librerías de Python. No todas re
 - **Regla:** una librería se recomienda si lleva **365 días o menos sin una versión estable** y si pide **Python 3.12 o menor**.
 - **Objetivo:** que la persona tome la decisión sin abrir notebooks, sin escribir SQL y sin tocar código.
 
-Los datos vienen del reto anterior, *Reto ETL: dos fuentes, una decisión*. Ahí se extrajo el historial de versiones de las fichas HTML de PyPI y el Python mínimo de su API JSON. Todo se cargó en PostgreSQL con tres escenarios.
+Los datos vienen del reto anterior, _Reto ETL: dos fuentes, una decisión_. Ahí se extrajo el historial de versiones de las fichas HTML de PyPI y el Python mínimo de su API JSON. Todo se cargó en PostgreSQL con tres escenarios.
 
 ## Tecnologías
 
-| Capa | Tecnología |
-|---|---|
-| Presentación | HTML, CSS y JavaScript propios. Chart.js 4 para los gráficos |
-| Procesamiento analítico | Python 3 con Flask 3 y psycopg2 |
-| Base de datos | PostgreSQL 16 (en Docker) |
+| Capa                    | Tecnología                                                   |
+| ----------------------- | ------------------------------------------------------------ |
+| Presentación            | HTML, CSS y JavaScript propios. Chart.js 4 para los gráficos |
+| Procesamiento analítico | Python 3 con Flask 3 y psycopg2                              |
+| Base de datos           | PostgreSQL 16 (en Docker)                                    |
 
 No se usó ninguna herramienta de BI (Power BI, Streamlit, Tableau, etc.). La justificación del stack está en [docs/diseno.md](docs/diseno.md#4-stack-y-arquitectura).
 
@@ -144,12 +144,12 @@ Con los datos al 19-nov-2026 se recomiendan 4 de 8 librerías, en este orden: **
 
 ## Capturas
 
-| Simulador | Comparación del escenario 3 |
-|---|---|
+| Simulador                                            | Comparación del escenario 3                               |
+| ---------------------------------------------------- | --------------------------------------------------------- |
 | ![Simulador](screenshots/06_simulador_730_py313.png) | ![Escenario 3](screenshots/05_comparacion_escenario3.png) |
 
-| Drill-down a Flask | Celular |
-|---|---|
+| Drill-down a Flask                                | Celular                                |
+| ------------------------------------------------- | -------------------------------------- |
 | ![Drill-down](screenshots/11_drilldown_flask.png) | ![Celular](screenshots/14_celular.png) |
 
 ## Documentación complementaria
@@ -162,4 +162,4 @@ Con los datos al 19-nov-2026 se recomiendan 4 de 8 librerías, en este orden: **
 
 ## Video de demostración
 
-Enlace: *(pendiente)*
+Enlace: _(pendiente)_
