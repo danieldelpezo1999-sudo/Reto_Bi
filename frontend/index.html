@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar Pallets · Dashboard de decisión</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Radar Pallets</h1>
+      <p class="pregunta">¿Qué librerías de Pallets conviene revisar primero para un proyecto Flask nuevo?</p>
+      <p class="meta" id="meta">Cargando información de los datos…</p>
+    </div>
+  </header>
+
+  <nav class="barra-filtros" aria-label="Filtros">
+    <div class="contenedor filtros">
+      <label>Escenario
+        <select id="f-escenario"></select>
+      </label>
+      <label>Estado de desarrollo
+        <select id="f-estado"></select>
+      </label>
+      <label>Grupo
+        <select id="f-grupo">
+          <option value="todas">Todas las librerías</option>
+          <option value="recomendada">Recomendadas</option>
+          <option value="inactividad">Excluidas por inactividad</option>
+          <option value="python">Excluidas por Python</option>
+        </select>
+      </label>
+      <div class="botones">
+        <button id="btn-restablecer" class="boton secundario" type="button">Restablecer todo</button>
+        <button id="btn-actualizar" class="boton" type="button">Actualizar datos</button>
+      </div>
+    </div>
+    <div class="contenedor activos" id="filtros-activos"></div>
+  </nav>
+
+  <main class="contenedor">
+
+    <div id="aviso-error" class="aviso error oculto" role="alert"></div>
+
+    <section class="lectura" id="lectura" aria-live="polite"></section>
+
+    <section class="kpis" id="kpis" aria-label="Indicadores clave"></section>
+
+    <section class="fila">
+      <article class="tarjeta">
+        <h2>¿Cuáles siguen activas?</h2>
+        <p class="ayuda">Días desde la última versión estable. La línea marca el umbral de actividad. Escala logarítmica.</p>
+        <div class="leyenda" id="leyenda-grupos"></div>
+        <div class="lienzo alto" id="caja-barras"><canvas id="g-barras"></canvas></div>
+      </article>
+      <article class="tarjeta">
+        <h2>¿Dónde cae cada librería frente a la regla?</h2>
+        <p class="ayuda">Cruce de las dos variables de la regla. Abajo a la izquierda están las que cumplen ambas.</p>
+        <div class="lienzo alto" id="caja-dispersion"><canvas id="g-dispersion"></canvas></div>
+        <p class="nota" id="nota-dispersion"></p>
+      </article>
+    </section>
+
+    <section class="tarjeta" id="simulador">
+      <h2>Simulador de decisiones</h2>
+      <p class="ayuda">Mueva los umbrales y vea qué librerías entran o salen. Los cambios no se guardan en PostgreSQL. Solo se usan como parámetros de la consulta.</p>
+      <div class="simulador">
+        <div class="controles">
+          <label>Escenario a simular
+            <select id="s-escenario"></select>
+          </label>
+          <label>Máximo de días sin versión: <strong id="s-umbral-valor">365</strong>
+            <input type="range" id="s-umbral" min="0" max="1500" step="5" value="365">
+          </label>
+          <label>Python del laboratorio
+            <select id="s-python"></select>
+          </label>
+          <button id="btn-originales" class="boton secundario" type="button">Restablecer valores originales</button>
+        </div>
+        <div class="resultado-sim" id="resultado-sim"></div>
+      </div>
+    </section>
+
+    <section class="tarjeta" id="comparacion">
+      <h2>Comparación de escenarios</h2>
+      <p class="ayuda">Cada variante se compara con la base usando los mismos umbrales. Las variantes son copias independientes de los datos. No son periodos de tiempo y no se suman.</p>
+      <div class="pestanas" role="tablist">
+        <button type="button" class="pestana" data-variante="prueba1_cambia" role="tab">Base vs. escenario 2</button>
+        <button type="button" class="pestana" data-variante="prueba2_duplicado" role="tab">Base vs. escenario 3</button>
+      </div>
+      <p class="resumen-comp" id="resumen-comp"></p>
+      <div class="fila">
+        <div>
+          <div class="leyenda" id="leyenda-comp"></div>
+          <div class="lienzo alto"><canvas id="g-escenarios"></canvas></div>
+        </div>
+        <div>
+          <div class="limpieza" id="limpieza"></div>
+          <div class="tabla-scroll">
+            <table class="tabla" id="t-comparacion"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta" id="detalle">
+      <h2>Ritmo de versiones por año</h2>
+      <p class="ruta" id="ruta"></p>
+      <div class="fila">
+        <div>
+          <p class="ayuda" id="ayuda-tendencia"></p>
+          <div class="lienzo"><canvas id="g-tendencia"></canvas></div>
+          <button id="btn-general" class="boton secundario oculto" type="button">Volver a la vista general</button>
+        </div>
+        <div id="ficha"></div>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Librerías priorizadas</h2>
+      <p class="ayuda">Haga clic en una fila para ver el detalle de la librería.</p>
+      <div class="tabla-scroll">
+        <table class="tabla seleccionable" id="t-detalle"></table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor" id="pie"></div>
+  </footer>
+
+  <div id="cargando" class="cargando oculto" aria-live="polite">Consultando PostgreSQL…</div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+     escenario     | kpi1_evaluadas | kpi2_recomendadas | kpi3_cumplimiento_pct | kpi4_dias_medios 
+-------------------+----------------+-------------------+-----------------------+------------------
+ base              |              8 |                 4 |                  50.0 |             96.8
+ prueba1_cambia    |              8 |                 5 |                  62.5 |            120.8
+ prueba2_duplicado |              8 |                 4 |                  50.0 |             96.8
+(3 rows)
+
+     escenario     | recomendadas | recomendadas_base | kpi5_variacion 
+-------------------+--------------+-------------------+----------------
+ base              |            4 |                 4 |              0
+ prueba1_cambia    |            5 |                 4 |              1
+ prueba2_duplicado |            4 |                 4 |              0
+(3 rows)
+
+     escenario     |                        recomendadas_en_orden                         
+-------------------+----------------------------------------------------------------------
+ base              | click (1), Werkzeug (2), Flask (3), MarkupSafe (4)
+ prueba1_cambia    | click (1), Werkzeug (2), Flask (3), MarkupSafe (4), itsdangerous (5)
+ prueba2_duplicado | click (1), Werkzeug (2), Flask (3), MarkupSafe (4)
+(3 rows)
+
+     escenario     | filas_antes | duplicados | filas_despues 
+-------------------+-------------+------------+---------------
+ base              |         429 |          0 |           429
+ prueba1_cambia    |         429 |          0 |           429
+ prueba2_duplicado |         430 |          1 |           429
+(3 rows)
+
+     escenario     | sin_limpieza | con_limpieza 
+-------------------+--------------+--------------
+ base              |           13 |           13
+ prueba1_cambia    |           13 |           13
+ prueba2_duplicado |           14 |           13
+(3 rows)
+
+ escenario | clave | versiones_24m | v24 | fecha_ultima | ultima 
+-----------+-------+---------------+-----+--------------+--------
+(0 rows)
+
+   nombre   | dias_sin_version | python_minimo | versiones_24m 
+------------+------------------+---------------+---------------
+ click      |               13 | 3.10          |            13
+ Werkzeug   |               53 | 3.9           |             6
+ Quart      |               82 | 3.13          |             5
+ Flask      |              273 | 3.9           |             3
+ MarkupSafe |               48 | 3.9           |             2
+ Jinja2     |              624 | 3.7           |             2
+(6 rows)
+
+   nombre   | dias_sin_version | python_minimo | versiones_24m 
+------------+------------------+---------------+---------------
+ click      |               13 | 3.10          |            13
+ Werkzeug   |               53 | 3.9           |             6
+ MarkupSafe |               48 | 3.9           |             2
+(3 rows)
+
+ nombre | estado_desarrollo |    decision    
+--------+-------------------+----------------
+ Quart  | 4 - Beta          | NO RECOMENDADA
+(1 row)
+
+    nombre    | dias_sin_version 
+--------------+------------------
+ Jinja2       |              624
+ itsdangerous |              947
+ Jinja        |             6942
+(3 rows)
+
+ anio | versiones 
+------+-----------
+ 2022 |         8
+ 2023 |         8
+ 2024 |         4
+ 2025 |         2
+ 2026 |         1
+(5 rows)
+
+ nombre 
+--------
+(0 rows)
+
