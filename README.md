@@ -108,8 +108,6 @@ PGUSER=bi_user
 PGPASSWORD=su_contrasena
 ```
 
-El archivo `.env` no se sube a GitHub.
-
 ### 4. Instalar y ejecutar
 
 En Windows (PowerShell), desde la carpeta del proyecto:
@@ -162,4 +160,4 @@ Con los datos al 19-nov-2026 se recomiendan 4 de 8 librerías, en este orden: **
 
 ## Video de demostración
 
-Enlace: _(pendiente)_
+Enlace: https://drive.google.com/file/d/1ofskSg-vEa4PwSXZjpI4tYiKFi0ju0KL/view?usp=sharing
